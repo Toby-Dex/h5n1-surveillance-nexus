@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H5N1 Tracker Configuration Editor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #34495e;
+        }
+        input[type="email"], input[type="text"], input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input[type="email"]:focus, input[type="text"]:focus, input[type="date"]:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        .required {
+            color: #e74c3c;
+        }
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .download-btn {
+            background-color: #27ae60;
+        }
+        .download-btn:hover {
+            background-color: #219a52;
+        }
+        #output {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+        }
+        .help-text {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        .alert {
+            padding: 10px;
+            background-color: #f39c12;
+            color: white;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🦠 H5N1 Tracker Configuration Editor</h1>
+        
+        <div class="alert">
+            <strong>Required:</strong> You must provide your email address for NCBI API access. This is required by NCBI's terms of service.
+        </div>
+
+        <form id="configForm">
+            <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                <div class="help-text">Required by NCBI for API access. They use this to contact you if there are issues.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="api_key">NCBI API Key (Optional)</label>
+                <input type="text" id="api_key" name="api_key" placeholder="Leave blank if you don't have one">
+                <div class="help-text">Optional. Get from <a href="https://ncbiinsights.ncbi.nlm.nih.gov/2017/11/02/new-api-keys-for-the-e-utilities/" target="_blank">NCBI</a> for higher rate limits.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="start_date">Data Collection Start Date</label>
+                <input type="date" id="start_date" name="start_date" value="2024-01-01">
+                <div class="help-text">Start date for H5N1 sequence collection</div>
+            </div>
+
+            <div class="form-group">
+                <label for="max_sequences">Maximum Sequences per Search</label>
+                <input type="text" id="max_sequences" name="max_sequences" value="1000">
+                <div class="help-text">Limit to avoid overwhelming NCBI servers</div>
+            </div>
+
+            <div class="form-group">
+                <label for="batch_size">Download Batch Size</label>
+                <input type="text" id="batch_size" name="batch_size" value="50">
+                <div class="help-text">Number of sequences to download per batch</div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" onclick="generateConfig()">Generate Configuration</button>
+                <button type="button" class="download-btn" onclick="downloadConfig()" id="downloadBtn" style="display:none;">Download config.py</button>
+            </div>
+        </form>
+
+        <div id="output"></div>
+    </div>
+
+    <script>
+        let configContent = '';
+
+        function generateConfig() {
+            const email = document.getElementById('email').value;
+            const apiKey = document.getElementById('api_key').value;
+            const startDate = document.getElementById('start_date').value.replace(/-/g, '/');
+            const maxSequences = document.getElementById('max_sequences').value;
+            const batchSize = document.getElementById('batch_size').value;
+
+            if (!email) {
+                alert('Please enter your email address - it\'s required by NCBI!');
+                return;
+            }
+
+            const today = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
+
+            configContent = `# H5N1 Tracker Configuration
+import os
+from datetime import datetime
+
+class Config:
+    """Configuration settings for H5N1 Mutation Tracker"""
+    
+    # NCBI API Settings
+    NCBI_EMAIL = "${email}"
+    NCBI_API_KEY = ${apiKey ? `"${apiKey}"` : 'None'}  # Optional: Get from NCBI for higher rate limits
+    
+    # Database settings
+    DATABASE_PATH = "data/h5n1_surveillance.db"
+    BACKUP_DATABASE = True
+    
+    # Data collection settings
+    START_DATE = "${startDate}"
+    END_DATE = datetime.now().strftime("%Y/%m/%d")
+    MAX_SEQUENCES_PER_SEARCH = ${maxSequences}
+    BATCH_SIZE = ${batchSize}
+    DOWNLOAD_DELAY = 0.5  # seconds between batches
+    
+    # Critical mutations to track
+    CRITICAL_MUTATIONS = {
+        'PB2': {
+            'E627K': {'significance': 'Mammalian adaptation', 'risk_level': 'HIGH'},
+            'D701N': {'significance': 'Mammalian adaptation', 'risk_level': 'HIGH'}, 
+            'M631L': {'significance': 'Mammalian adaptation', 'risk_level': 'HIGH'},
+            'A588V': {'significance': 'Virulence', 'risk_level': 'MEDIUM'},
+            'T271A': {'significance': 'Host range', 'risk_level': 'MEDIUM'}
+        },
+        'HA': {
+            'Q226L': {'significance': 'Human receptor binding', 'risk_level': 'HIGH'},
+            'G228S': {'significance': 'Human receptor binding', 'risk_level': 'HIGH'},
+            'T318I': {'significance': 'Antigenic drift', 'risk_level': 'MEDIUM'},
+            'N154D': {'significance': 'Glycosylation loss', 'risk_level': 'MEDIUM'}
+        },
+        'NA': {
+            'H274Y': {'significance': 'Oseltamivir resistance', 'risk_level': 'HIGH'},
+            'N294S': {'significance': 'Zanamivir resistance', 'risk_level': 'MEDIUM'}
+        },
+        'NS1': {
+            'D92E': {'significance': 'IFN antagonism', 'risk_level': 'MEDIUM'},
+            'P42S': {'significance': 'Host adaptation', 'risk_level': 'LOW'}
+        }
+    }
+    
+    # Geographic regions of interest
+    FOCUS_REGIONS = [
+        "United States",
+        "Canada", 
+        "United Kingdom",
+        "Netherlands",
+        "Germany",
+        "Japan",
+        "South Korea",
+        "Australia"
+    ]
+    
+    # Dashboard settings
+    DASHBOARD_PORT = 8501
+    DASHBOARD_HOST = "localhost"
+    
+    # Alert settings
+    HIGH_RISK_THRESHOLD = 0.8
+    ALERT_EMAIL = None  # Optional: Email for alerts
+    
+    # File paths
+    LOG_FILE = "logs/h5n1_tracker.log"
+    REFERENCE_SEQUENCES_DIR = "data/reference_sequences"
+    OUTPUT_DIR = "data/outputs"
+    
+    @classmethod
+    def validate(cls):
+        """Check if configuration is valid"""
+        errors = []
+        
+        if not cls.NCBI_EMAIL or cls.NCBI_EMAIL == "your_email@example.com":
+            errors.append("Please provide a valid NCBI_EMAIL address")
+        
+        # Create required directories
+        directories = [
+            "data",
+            "logs", 
+            cls.REFERENCE_SEQUENCES_DIR,
+            cls.OUTPUT_DIR
+        ]
+        
+        for directory in directories:
+            os.makedirs(directory, exist_ok=True)
+        
+        if errors:
+            print("❌ Configuration errors:")
+            for error in errors:
+                print(f"   - {error}")
+            return False
+        else:
+            print("✅ Configuration is valid")
+            return True
+    
+    @classmethod
+    def get_search_term(cls, additional_filters=""):
+        """
+        Generate NCBI search term for H5N1 sequences
+        
+        Args:
+            additional_filters (str): Additional search filters
+            
+        Returns:
+            str: Formatted search term
+        """
+        base_term = (
+            f'("Influenza A virus"[Organism] AND '
+            f'(H5N1[All Fields] OR "H5N1"[All Fields]) AND '
+            f'"{cls.START_DATE}"[Publication Date]:"{cls.END_DATE}"[Publication Date])'
+        )
+        
+        if additional_filters:
+            base_term = f"({base_term}) AND ({additional_filters})"
+        
+        return base_term
+
+
+if __name__ == "__main__":
+    # Test configuration
+    print("🔧 Testing H5N1 Tracker Configuration")
+    print("=" * 50)
+    
+    Config.validate()
+    
+    print(f"📅 Date range: {Config.START_DATE} to {Config.END_DATE}")
+    print(f"🔍 Search term: {Config.get_search_term()}")
+    print(f"🧬 Tracking {sum(len(mutations) for mutations in Config.CRITICAL_MUTATIONS.values())} critical mutations")
+    print(f"🌍 Focus regions: {len(Config.FOCUS_REGIONS)} countries/regions")`;
+
+            document.getElementById('output').textContent = configContent;
+            document.getElementById('output').style.display = 'block';
+            document.getElementById('downloadBtn').style.display = 'inline-block';
+            
+            // Scroll to output
+            document.getElementById('output').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function downloadConfig() {
+            if (!configContent) {
+                alert('Please generate configuration first!');
+                return;
+            }
+
+            const blob = new Blob([configContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'config.py';
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+            
+            alert('config.py downloaded! Place it in your C:\\Users\\tobil\\H5N1_tracker\\ directory');
+        }
+    </script>
+</body>
+</html>

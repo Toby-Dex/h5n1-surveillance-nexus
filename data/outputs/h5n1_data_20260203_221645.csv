@@ -1,0 +1,21 @@
+accession,description,length,date,country,host,segment
+PQ064253,Influenza A virus (A/chicken/Egypt/F12505B/2016(H5N1)) segment 7 nuclear export protein (NEP) and no,875,2016,Unknown,chicken,NS
+PQ064254,Influenza A virus (A/chicken/Egypt/F12505B/2016) segment 8 matrix protein 2 (M2) and matrix protein ,1027,2016,Unknown,chicken,NS
+PQ064247,"Influenza A virus (A/chicken/Egypt/F12505B/2016) segment 1 polymerase PB2 (PB2) gene, complete cds",2341,2016,Unknown,chicken,PB2
+PQ064252,"Influenza A virus (A/chicken/Egypt/F12505B/2016(H5N1)) segment 6 neuraminidase (NA) gene, complete c",1395,2016,Unknown,chicken,NA
+PQ064251,"Influenza A virus (A/chicken/Egypt/F12505B/2016(H5N1)) segment 5 nucleocapsid protein (NP) gene, com",1566,2016,Unknown,chicken,Unknown
+PQ064250,"Influenza A virus (A/chicken/Egypt/F12505B/2016(H5N1)) segment 4 hemagglutinin (HA) gene, complete c",1771,2016,Unknown,chicken,HA
+PQ064249,Influenza A virus (A/chicken/Egypt/F12505B/2016(H5N1)) segment 3 polymerase PA (PA) and PA-X protein,2233,2016,Unknown,chicken,Unknown
+PQ064248,Influenza A virus (A/chicken/Egypt/F12505B/2016(H5N1)) segment 2 polymerase PB1 (PB1) and PB1-F2 pro,2341,2016,Unknown,chicken,Unknown
+PV423062,Influenza A virus (A/chicken/Nepal/A146_079_808/2023(H5N1)) segment 8 nonstructural protein 1 (NS1) ,749,27-Jan-2023,Unknown,chicken,NS
+PV423061,"Influenza A virus (A/chicken/Nepal/A146_079_808/2023(H5N1)) segment 7 matrix protein 2 (M2) gene, pa",1004,27-Jan-2023,Unknown,chicken,Unknown
+PV423060,"Influenza A virus (A/chicken/Nepal/A146_079_808/2023(H5N1)) segment 6 neuraminidase (NA) gene, parti",1416,27-Jan-2023,Unknown,chicken,NA
+PV423059,Influenza A virus (A/chicken/Nepal/A146_079_808/2023(H5N1)) segment 5 nucleocapsid protein (NP) gene,1497,27-Jan-2023,Unknown,chicken,Unknown
+PV423058,"Influenza A virus (A/chicken/Nepal/A146_079_808/2023(H5N1)) segment 4 hemagglutinin (HA) gene, compl",1734,27-Jan-2023,Unknown,chicken,HA
+PV423057,Influenza A virus (A/chicken/Nepal/A146_079_808/2023(H5N1)) segment 3 polymerase PA (PA) and PA-X pr,2210,27-Jan-2023,Unknown,chicken,Unknown
+PV423056,"Influenza A virus (A/chicken/Nepal/A146_079_808/2023(H5N1)) segment 2 polymerase PB1 (PB1) gene, par",2310,27-Jan-2023,Unknown,chicken,Unknown
+PV423055,"Influenza A virus (A/chicken/Nepal/A146_079_808/2023(H5N1)) segment 1 polymerase PB2 (PB2) gene, com",2292,27-Jan-2023,Unknown,chicken,PB2
+PX919746,Influenza A virus (A/Pygoscelis papua/King George Island/N1PP_1224/2024(H5N1)) segment 6 neuraminida,1410,Dec-2024,Unknown,Pygoscelis papua,NA
+PX919737,Influenza A virus (A/Macronectes giganteus/Two Summit Island/N1_MG2024/2024(H5N1)) segment 6 neurami,1410,Dec-2024,Unknown,Macronectes giganteus,NA
+PX919726,Influenza A virus (A/Pygoscelis papua/King George Island/PPAP_1224/2024(H5N1)) segment 4 hemagglutin,1704,Dec-2024,Unknown,Pygoscelis papua,HA
+PX919694,Influenza A virus (A/Macronectes giganteus/Two Summit Island/MGIG_1224/2024(H5N1)) segment 4 hemaggl,1704,Dec-2024,Unknown,Macronectes giganteus,HA

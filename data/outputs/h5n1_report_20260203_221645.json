@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-02-03T22:16:45.039509",
+  "summary": {
+    "total_sequences": 20,
+    "unique_countries": 1,
+    "unique_hosts": 3,
+    "date_range": {
+      "earliest": "2016",
+      "latest": "Dec-2024"
+    }
+  },
+  "geographic_distribution": {
+    "Unknown": 20
+  },
+  "host_distribution": {
+    "chicken": 16,
+    "Pygoscelis papua": 2,
+    "Macronectes giganteus": 2
+  },
+  "segment_distribution": {
+    "Unknown": 7,
+    "NA": 4,
+    "HA": 4,
+    "NS": 3,
+    "PB2": 2
+  },
+  "alerts": []
+}
